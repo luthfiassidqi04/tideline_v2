@@ -11,9 +11,18 @@ registerRoute(new NavigationRoute(createHandlerBoundToURL('index.html')));
 self.addEventListener('message', e => { if (e.data?.type === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
-const show = n => self.registration.showNotification(n.title, {
-  body: n.body, tag: n.tag, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { type: n.type }, renotify: false, silent: false
-});
+const show = n => {
+  const icon = new URL('icons/icon-192.png', self.registration.scope).href;
+  return self.registration.showNotification(n.title, {
+    body: n.body,
+    tag: n.tag,
+    icon,
+    badge: icon,
+    data: { type: n.type },
+    renotify: false,
+    silent: false
+  });
+};
 
 // Android Chrome may run this a few times a day for an installed app. Timing is decided by the browser.
 self.addEventListener('periodicsync', e => {
