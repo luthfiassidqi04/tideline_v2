@@ -64,9 +64,11 @@ exercise sweat − allowance already in baseline → temperature effect counted 
 ## Notifications — what Android can and cannot do
 
 Web apps cannot schedule exact background alarms, and the Notification Triggers API is not available in stable Chrome, so Tideline does **not** pretend to. It evaluates the same rules in three places:
-1. every minute while the app is open (in-app message if on screen, system notification if backgrounded);
+1. every minute while the app is open (system notification, plus an in-app message if it is on screen);
 2. whenever the app is opened or brought to the foreground;
 3. when Chrome wakes the installed app via **Periodic Background Sync** (installed PWA only; the browser decides timing from how much you use the app; battery saver can delay or skip it).
+
+In practice background wake-ups are rare (often many hours apart), so idle, pace and summary reminders are not dependable while the app is closed. Battery settings do not change this. Reliable closed-app reminders need a native wrapper (for example Capacitor with local notifications) or a push server.
 
 So: **target-reached** is instant (fires when you log). **Summary / idle / pace** are best-effort. Settings shows whether background checks are active. Duplicate prevention: bookkeeping in IndexedDB updated with compare-and-set, so the page and service worker never both send the same notice; limits of 3 idle / 2 pace / 1 summary / 1–2 completion per day; quiet hours; wording never suggests catching up quickly.
 

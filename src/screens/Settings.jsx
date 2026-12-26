@@ -8,7 +8,8 @@ import { ABS_TARGET_MIN_ML, ABS_TARGET_MAX_ML, DEFAULT_CALC_PREFS } from '../lib
 import { exportAll, markExported, importBackup, wipeEverything } from '../lib/repo.js';
 import { validateBackup } from '../lib/exportImport.js';
 import { notificationsSupported, permission, requestPermission, sendTest, periodicStatus, syncPeriodic, anyEnabled } from '../lib/notifier.js';
-import { fmtDay, dayKey } from '../lib/time.js';
+import { fmtDay, fmtTime, dayKey } from '../lib/time.js';
+import { getMeta } from '../lib/db.js';
 import { IDownload, IUpload, IInfo, IWarn } from '../components/Icons.jsx';
 
 const APP_VERSION = '1.0.0';
@@ -138,7 +139,8 @@ function Notifications({ settings, saveSettings, toast }) {
   const n = settings.notifications;
   const [perm, setPerm] = useState(permission());
   const [periodic, setPeriodic] = useState('…');
-  useEffect(() => { periodicStatus().then(setPeriodic); }, [n]);
+  const [lastBg, setLastBg] = useState(null);
+  useEffect(() => { periodicStatus().then(setPeriodic); getMeta('lastBackgroundCheck').then(m => setLastBg(m?.value || null)); }, [n]);
   const supported = notificationsSupported();
 
   async function setType(key, patch) {
@@ -154,8 +156,9 @@ function Notifications({ settings, saveSettings, toast }) {
     <section className="card stack">
       <div className="card-head" style={{ marginBottom: 0 }}><h2>Reminders</h2><span className="badge">{!supported ? 'Not supported here' : perm === 'granted' ? 'Allowed' : perm === 'denied' ? 'Blocked' : 'Off'}</span></div>
       <div className="callout warn"><IWarn /><div>
-        <b>Reminders on Android are best-effort.</b> Web apps can't schedule exact alarms. Tideline checks your rules while it's open, whenever you open it, and when Chrome occasionally wakes the installed app (Chrome decides how often, based on how much you use it). Battery saver can delay or skip these. Completion notices arrive instantly when you log.
-        {' '}Background checks: <b>{periodic === 'on' ? 'active' : periodic === 'unsupported' ? 'not available in this browser' : periodic === 'denied' ? 'not permitted (install the app to the home screen)' : 'off'}</b>.
+        <b>Reminders don't arrive on time while the app is closed.</b> Web apps can't set alarms. Chrome wakes an installed app rarely, often many hours apart, and unrestricted battery doesn't change that. Target reached arrives as you log; other reminders are reliable only while Tideline is open.
+        {' '}Background checks: <b>{periodic === 'on' ? 'registered' : periodic === 'unsupported' ? 'not available in this browser' : periodic === 'denied' ? 'not permitted (install the app to the home screen)' : 'off'}</b>.
+        {' '}Last one: <b>{lastBg ? `${fmtDay(dayKey(lastBg))} ${fmtTime(lastBg)}` : 'none yet'}</b>.
       </div></div>
 
       <div className="setting"><span><b>Nothing logged for a while</b><br /><span className="small muted">A nudge after a quiet stretch, at most 3 a day</span></span>

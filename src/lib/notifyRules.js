@@ -14,9 +14,7 @@ export function emptySent(day) {
   return { day, idleCount: 0, lastIdleTs: 0, paceCount: 0, lastPaceTs: 0, summaryDay: null, completionCount: 0, completionTarget: 0 };
 }
 
-// Notification text is also asserted in the Node test suite. Keep it stable
-// across the device locale while the rest of the UI remains locale-aware.
-const mlText = n => `${Math.round(n).toLocaleString('en-US')} mL`;
+const mlText = n => `${Math.round(n).toLocaleString()} mL`;
 
 /**
  * Pure decision function, used by both the page and the service worker.

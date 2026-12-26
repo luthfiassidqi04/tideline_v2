@@ -81,21 +81,17 @@ export function AppProvider({ children }) {
     return () => { clearInterval(id); document.removeEventListener('visibilitychange', vis); };
   }, [ready, today, profile, bump, toast]);
 
+  // (Re)register background checks on every start: a registration made before the app was installed is refused, so retry.
+  useEffect(() => {
+    if (ready && permission() === 'granted' && anyEnabled(settings.notifications)) syncPeriodic(true);
+  }, [ready, settings.notifications]);
+
   // service worker update prompt
   useEffect(() => {
     const h = e => setUpdate(e.detail);
     window.addEventListener('tideline-update', h);
     return () => window.removeEventListener('tideline-update', h);
   }, []);
-
-  // Retry registration on every launch when reminders are enabled. This covers
-  // the common case where reminders were enabled before the PWA was installed,
-  // or where Chrome had not granted periodic background sync yet. Battery
-  // settings do not create the periodic-sync registration themselves.
-  useEffect(() => {
-    if (!ready || !profile || permission() !== 'granted' || !anyEnabled(settings.notifications)) return;
-    syncPeriodic(true).catch(() => {});
-  }, [ready, profile, settings.notifications]);
 
   // ---------- actions ----------
   const logIntake = useCallback(async (ml, ts = Date.now(), { skipChecks = false } = {}) => {
