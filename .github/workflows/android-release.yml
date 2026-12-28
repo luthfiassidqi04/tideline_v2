@@ -22,6 +22,10 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: android-actions/setup-android@v3
+        with:
+          # The old 'tools' package no longer exists in recent cmdline-tools;
+          # only install platform-tools here and fetch the rest explicitly below.
+          packages: platform-tools
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses > /dev/null || true
