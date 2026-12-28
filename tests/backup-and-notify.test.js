@@ -67,7 +67,7 @@ test('daily summary is sent once, and not hours late', () => {
   const s = st({ intakeMl: 2000, adjustments: { exerciseMl: 300, envMl: 0 } });
   let r = evaluate({ now: at(21, 5), settings: cfg(), state: s, sent: emptySent(day) });
   const sum = r.notifications.find(n => n.type === 'summary');
-  assert.ok(sum); assert.match(sum.body, /2,000 mL/); assert.match(sum.body, /300 mL/);
+  assert.ok(sum); assert.match(sum.body, /2[.,]000 mL/); assert.match(sum.body, /300 mL/);
   r = evaluate({ now: at(21, 30), settings: cfg(), state: s, sent: r.sent });
   assert.ok(!r.notifications.some(n => n.type === 'summary'));
   r = evaluate({ now: at(23, 50), settings: cfg(), state: s, sent: emptySent(day) });

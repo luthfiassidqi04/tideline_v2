@@ -7,7 +7,10 @@ import { computeBaseline } from '../lib/science/baseline.js';
 import { ABS_TARGET_MIN_ML, ABS_TARGET_MAX_ML, DEFAULT_CALC_PREFS } from '../lib/science/constants.js';
 import { exportAll, markExported, importBackup, wipeEverything } from '../lib/repo.js';
 import { validateBackup } from '../lib/exportImport.js';
-import { notificationsSupported, permission, requestPermission, sendTest, periodicStatus, syncPeriodic, anyEnabled } from '../lib/notifier.js';
+import { notificationsSupported, getPermission, requestPermission, sendTest, periodicStatus, syncPeriodic, exactAlarmStatus, requestExactAlarm, nextPlannedAt, scheduleNativeSoon } from '../lib/notifier.js';
+import { isNative } from '../lib/platform.js';
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import { fmtDay, fmtTime, dayKey } from '../lib/time.js';
 import { getMeta } from '../lib/db.js';
 import { IDownload, IUpload, IInfo, IWarn } from '../components/Icons.jsx';
@@ -69,7 +72,7 @@ export default function Settings({ openScience, clearOpen }) {
 
       <section className="card stack">
         <h2>About</h2>
-        <p className="small muted">Tideline {APP_VERSION}. Your records live only in this browser on this device. There are no accounts, ads, trackers or servers. Targets are estimates for general wellbeing, not medical advice, and the app isn't a medical device.</p>
+        <p className="small muted">Tideline {APP_VERSION}. Your records live only in {isNative() ? 'this app' : 'this browser'} on this device. There are no accounts, ads, trackers or servers. Targets are estimates for general wellbeing, not medical advice, and the app isn't a medical device.</p>
         <button className="btn ghost small" onClick={() => setSheet('science')}>Method, assumptions and references</button>
       </section>
 
@@ -136,30 +139,67 @@ function QuickAmounts({ settings, saveSettings }) {
 }
 
 function Notifications({ settings, saveSettings, toast }) {
+  const native = isNative();
   const n = settings.notifications;
-  const [perm, setPerm] = useState(permission());
+  const [perm, setPerm] = useState(native ? 'prompt' : 'unsupported');
   const [periodic, setPeriodic] = useState('…');
   const [lastBg, setLastBg] = useState(null);
-  useEffect(() => { periodicStatus().then(setPeriodic); getMeta('lastBackgroundCheck').then(m => setLastBg(m?.value || null)); }, [n]);
+  const [exact, setExact] = useState('…');
+  const [nextAt, setNextAt] = useState(null);
+  useEffect(() => {
+    let live = true;
+    const refresh = async () => {
+      const p = await getPermission(); if (live) setPerm(p);
+      if (native) {
+        const e = await exactAlarmStatus(); if (live) setExact(e);
+        const nx = await nextPlannedAt(); if (live) setNextAt(nx);
+      }
+    };
+    refresh();
+    if (native) {
+      const t = setTimeout(refresh, 900);   // let the debounced reschedule finish
+      return () => { live = false; clearTimeout(t); };
+    }
+    periodicStatus().then(s => live && setPeriodic(s));
+    getMeta('lastBackgroundCheck').then(m => live && setLastBg(m?.value || null));
+    return () => { live = false; };
+  }, [n, native, settings]);
   const supported = notificationsSupported();
 
   async function setType(key, patch) {
-    if (patch.enabled && permission() !== 'granted') {
+    if (patch.enabled && (await getPermission()) !== 'granted') {
       const r = await requestPermission(); setPerm(r);
       if (r !== 'granted') { toast('Notifications are blocked. Allow them for Tideline in your phone or browser settings.'); return; }
     }
     await saveSettings({ notifications: { ...n, [key]: { ...n[key], ...patch } } });
-    if (patch.enabled) setPeriodic(await syncPeriodic(true));
+    if (patch.enabled && !native) setPeriodic(await syncPeriodic(true));
+  }
+  async function allowExact() {
+    const s = await requestExactAlarm(); setExact(s);
+    if (s === 'granted') { scheduleNativeSoon(0); toast('Exact alarms allowed'); }
+    else toast('Exact alarms are still off. Allow them for Tideline in Android settings for on-time reminders.');
   }
   const quiet = n.quiet;
   return (
     <section className="card stack">
       <div className="card-head" style={{ marginBottom: 0 }}><h2>Reminders</h2><span className="badge">{!supported ? 'Not supported here' : perm === 'granted' ? 'Allowed' : perm === 'denied' ? 'Blocked' : 'Off'}</span></div>
-      <div className="callout warn"><IWarn /><div>
-        <b>Reminders don't arrive on time while the app is closed.</b> Web apps can't set alarms. Chrome wakes an installed app rarely, often many hours apart, and unrestricted battery doesn't change that. Target reached arrives as you log; other reminders are reliable only while Tideline is open.
-        {' '}Background checks: <b>{periodic === 'on' ? 'registered' : periodic === 'unsupported' ? 'not available in this browser' : periodic === 'denied' ? 'not permitted (install the app to the home screen)' : 'off'}</b>.
-        {' '}Last one: <b>{lastBg ? `${fmtDay(dayKey(lastBg))} ${fmtTime(lastBg)}` : 'none yet'}</b>.
-      </div></div>
+      {native ? (
+        <div className="callout"><IInfo /><div>
+          <b>Reminders are scheduled with Android and arrive even when Tideline is closed.</b> They work offline and nothing leaves your phone.
+          {exact !== 'unsupported' && <>
+            <br />Exact alarms: <b>{exact === 'granted' ? 'allowed' : exact === 'denied' ? 'not allowed' : '…'}</b>
+            {exact === 'denied' && <> — without them Android may delay reminders. <button className="link" onClick={allowExact}>Allow exact alarms</button></>}
+          </>}
+          {' '}Next reminder: <b>{nextAt ? `${fmtDay(dayKey(nextAt))} ${fmtTime(nextAt)}` : 'none scheduled'}</b>.
+          <br /><span className="small muted">Some phones delay alarms when battery optimisation is on. In Android settings, allow Tideline to run in the background without restrictions for the most dependable timing.</span>
+        </div></div>
+      ) : (
+        <div className="callout warn"><IWarn /><div>
+          <b>Reminders don't arrive on time while the app is closed.</b> Web apps can't set alarms. Chrome wakes an installed app rarely, often many hours apart, and unrestricted battery doesn't change that. Target reached arrives as you log; other reminders are reliable only while Tideline is open.
+          {' '}Background checks: <b>{periodic === 'on' ? 'registered' : periodic === 'unsupported' ? 'not available in this browser' : periodic === 'denied' ? 'not permitted (install the app to the home screen)' : 'off'}</b>.
+          {' '}Last one: <b>{lastBg ? `${fmtDay(dayKey(lastBg))} ${fmtTime(lastBg)}` : 'none yet'}</b>.
+        </div></div>
+      )}
 
       <div className="setting"><span><b>Nothing logged for a while</b><br /><span className="small muted">A nudge after a quiet stretch, at most 3 a day</span></span>
         <input className="switch" type="checkbox" role="switch" aria-label="Nothing logged reminder" checked={n.idle.enabled} onChange={e => setType('idle', { enabled: e.target.checked })} /></div>
@@ -192,9 +232,22 @@ function Backup({ settings, app }) {
 
   async function doExport() {
     const data = await exportAll();
-    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    const json = JSON.stringify(data);
+    const name = `tideline-backup-${dayKey(Date.now())}.json`;
+    if (isNative()) {
+      try {
+        const { uri } = await Filesystem.writeFile({ path: name, data: json, directory: Directory.Cache, encoding: Encoding.UTF8 });
+        await Share.share({ title: name, files: [uri], dialogTitle: 'Save or share Tideline backup' });
+      } catch (e) {
+        app.toast(`Couldn't export backup: ${e?.message || 'try again'}`);
+        return;
+      }
+      await markExported(); await app.reload(); app.toast('Backup exported');
+      return;
+    }
+    const blob = new Blob([json], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `tideline-backup-${dayKey(Date.now())}.json`;
+    a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     await markExported(); await app.reload(); app.toast('Backup saved to your downloads');
   }
@@ -277,13 +330,15 @@ function WipeSheet({ app, onClose }) {
 }
 
 function InstallButton() {
-  const [ev, setEv] = useState(window.__tidelineInstall || null);
-  const [installed, setInstalled] = useState(window.matchMedia('(display-mode: standalone)').matches);
+  const native = isNative();
+  const [ev, setEv] = useState(native ? null : (window.__tidelineInstall || null));
+  const [installed, setInstalled] = useState(native || window.matchMedia('(display-mode: standalone)').matches);
   useEffect(() => {
+    if (native) return;
     const h = () => setEv(window.__tidelineInstall);
     window.addEventListener('tideline-installable', h);
     return () => window.removeEventListener('tideline-installable', h);
-  }, []);
+  }, [native]);
   if (installed) return <p className="small muted">Installed as an app on this device.</p>;
   return (
     <div className="stack-s">

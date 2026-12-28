@@ -24,6 +24,71 @@ npm run preview    # serve the production build (service worker only runs in the
 
 Open the published HTTPS URL in Chrome → menu → **Install app** (or **Add to Home screen**). It then opens full-screen and works with no connection. The home-screen icon has a long-press shortcut, **Add 250 mL**.
 
+## Android app (Capacitor, free)
+
+The same React build also ships as a native Android app wrapped with **Capacitor 6**. It keeps the web UI, IndexedDB data and science/rules code, but replaces browser reminders with **Android local notifications** scheduled by the OS, so reminders arrive even when the app is closed — offline, with no server, accounts or paid services.
+
+How reminders work in the app:
+- `src/lib/notifySchedule.js` simulates the pure rules in `src/lib/notifyRules.js` minute by minute over the rest of today (assuming no new intake while the app is closed) and schedules exact local notifications for the remaining idle / pace / summary reminders, plus next day's daily summary using the baseline target.
+- Any change (logging water, activity, profile, settings, day rollover, app resume) cancels pending reminders and reschedules from real data. "Target reached" still fires immediately when you log.
+- Android 12+ asks separately for **Alarms & reminders** (exact alarms). Without it alarms still fire, just not exactly on time. Some phone brands (Xiaomi/Oppo/Huawei etc.) also delay alarms unless battery optimisation is disabled for Tideline; Settings → Reminders shows the exact-alarm and next-reminder status.
+- The service worker / PWA update prompt is skipped inside the native shell; the web build on GitHub Pages is unchanged.
+
+### Build and install locally (Windows)
+
+Prerequisites: Node 18+, **JDK 17**, and the Android SDK (Android Studio is the easiest way to get it). Set `ANDROID_HOME` or create `android/local.properties` with `sdk.dir=...` if needed.
+
+```bash
+npm install
+npm run android:sync        # build web assets and copy them into android/
+cd android && gradlew.bat assembleDebug
+# APK: android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+For a release APK signed with your own key:
+
+```bash
+keytool -genkeypair -v -keystore android/release.keystore -alias tideline -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Create `android/keystore.properties` (gitignored — never commit it, and back it up; losing the key means future APKs can't update an installed app):
+
+```properties
+storeFile=release.keystore
+storePassword=your-password
+keyAlias=tideline
+keyPassword=your-password
+```
+
+```bash
+npm run android:apk        # android/app/build/outputs/apk/release/app-release.apk
+```
+
+Copy the APK to the phone (or `adb install`) and allow installing unknown apps. A newer APK signed with the same key updates in place; your data stays.
+
+### Build for free with GitHub Actions
+
+Push a tag like `v1.0.0` (or run the **Build Android APK** workflow manually). The workflow runs tests, builds the APK and attaches `tideline-android.apk` to a GitHub Release; no Play Store account or paid service is needed. Add these repository secrets first:
+
+- `ANDROID_KEYSTORE_BASE64` — base64 of `android/release.keystore` (`base64 -w0 android/release.keystore` on Linux/macOS; in PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes('android\release.keystore'))`)
+- `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`
+
+### Moving from the PWA to the app
+
+The PWA and the native app have different storage origins, so records don't transfer automatically. In the PWA: **Settings → Export backup**; in the Android app: **Settings → Import backup** (Add to what's here or Replace everything). Export in the app writes the JSON to the cache folder and opens Android's share sheet so you can save it to Files/Drive.
+
+### Android app checklist (physical device/emulator)
+
+1. Install the APK; open Settings → Reminders, switch on a reminder and allow notifications; tap **Send a test notification**.
+2. Allow exact alarms when Settings shows *not allowed*.
+3. Set Daily summary 2–3 minutes ahead, swipe the app away from recents, lock the screen; it should arrive on time (try airplane mode too).
+4. Log water; Settings should show the shifted next reminder; verify *Target reached* fires immediately when you reach the target.
+5. Swipe the app away and wait for an idle or pace reminder; no duplicate notifications should appear while the app is open.
+6. Reboot the phone; pending reminders should still fire.
+7. Check quiet hours suppress reminders.
+8. Export a backup via the share sheet, delete all data, import it; history should be intact.
+
+
 ## What maps to your spec
 
 | Spec section | Where |
@@ -68,7 +133,7 @@ Web apps cannot schedule exact background alarms, and the Notification Triggers 
 2. whenever the app is opened or brought to the foreground;
 3. when Chrome wakes the installed app via **Periodic Background Sync** (installed PWA only; the browser decides timing from how much you use the app; battery saver can delay or skip it).
 
-In practice background wake-ups are rare (often many hours apart), so idle, pace and summary reminders are not dependable while the app is closed. Battery settings do not change this. Reliable closed-app reminders need a native wrapper (for example Capacitor with local notifications) or a push server.
+In practice background wake-ups are rare (often many hours apart), so idle, pace and summary reminders are not dependable while the app is closed. Battery settings do not change this. **The native Android app (above)** uses OS-scheduled local notifications instead, which fire while the app is closed with no server; the PWA remains available as the browser version.
 
 So: **target-reached** is instant (fires when you log). **Summary / idle / pace** are best-effort. Settings shows whether background checks are active. Duplicate prevention: bookkeeping in IndexedDB updated with compare-and-set, so the page and service worker never both send the same notice; limits of 3 idle / 2 pace / 1 summary / 1–2 completion per day; quiet hours; wording never suggests catching up quickly.
 
@@ -78,7 +143,8 @@ Settings → Export backup (JSON, includes everything). Import validates structu
 
 ## Honest limitations and things to do before publishing
 
-- **Tested** in desktop Chromium emulating a phone (offline reload, persistence, install manifest, import/export, all flows). **Not yet tested on a physical Android device** — please run the checklist below.
+- **PWA**: tested in desktop Chromium emulating a phone (offline reload, persistence, install manifest, import/export, all flows). **Not yet tested on a physical Android device** — please run the checklist below.
+- **Android app**: the APK build is wired for local Gradle and GitHub Actions; run the Android app checklist above on a physical device. Capacitor project files live in `android/` (generated by `npx cap add android`; committed).
 - **Verify the references** in `src/lib/science/constants.js` against the originals before you publish them; they were compiled with web lookups of EFSA/IOM/ACSM/NATA/Periodic Sync documentation plus background knowledge for the rest.
 - Sweat model numbers are population estimates (moderate-to-low confidence); the app labels them as such. Constants marked *assumption* are judgement calls you may want to review with a qualified professional.
 - This is a personal tracking/education tool, **not a medical device**; it does not diagnose dehydration or any condition.

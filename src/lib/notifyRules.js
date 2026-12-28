@@ -8,7 +8,17 @@ export const DEFAULT_NOTIFICATIONS = {
   quiet: { start: '22:00', end: '07:00' }
 };
 
-const MAX_IDLE_PER_DAY = 3, MAX_PACE_PER_DAY = 2, PACE_GAP_MIN = 180, SUMMARY_WINDOW_MIN = 240;
+export const MAX_IDLE_PER_DAY = 3, MAX_PACE_PER_DAY = 2;
+const PACE_GAP_MIN = 180, SUMMARY_WINDOW_MIN = 240;
+
+/** Fill in defaults for a (possibly partial) notifications settings object. */
+export function fullSettings(n = {}) {
+  return {
+    idle: { ...DEFAULT_NOTIFICATIONS.idle, ...n.idle }, pace: { ...DEFAULT_NOTIFICATIONS.pace, ...n.pace },
+    summary: { ...DEFAULT_NOTIFICATIONS.summary, ...n.summary }, completion: { ...DEFAULT_NOTIFICATIONS.completion, ...n.completion },
+    quiet: { ...DEFAULT_NOTIFICATIONS.quiet, ...n.quiet }
+  };
+}
 
 export function emptySent(day) {
   return { day, idleCount: 0, lastIdleTs: 0, paceCount: 0, lastPaceTs: 0, summaryDay: null, completionCount: 0, completionTarget: 0 };

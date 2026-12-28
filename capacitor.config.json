@@ -1,0 +1,14 @@
+{
+  "appId": "com.tideline.watertracker",
+  "appName": "Tideline",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tideline",
+      "iconColor": "#257de0"
+    }
+  }
+}

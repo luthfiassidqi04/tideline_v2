@@ -1,18 +1,11 @@
 // Shared by the page and the service worker: reads IndexedDB, asks the pure rules what to send,
 // claims the send with compare-and-set (so the page and the service worker never both send it), then delivers.
 import { getMeta, get, byDay, casMeta } from './db.js';
-import { evaluate, DEFAULT_NOTIFICATIONS } from './notifyRules.js';
+import { evaluate, fullSettings } from './notifyRules.js';
 import { dayKey } from './time.js';
 
 export const PERIODIC_TAG = 'tideline-check';
 
-function fullSettings(n = {}) {
-  return {
-    idle: { ...DEFAULT_NOTIFICATIONS.idle, ...n.idle }, pace: { ...DEFAULT_NOTIFICATIONS.pace, ...n.pace },
-    summary: { ...DEFAULT_NOTIFICATIONS.summary, ...n.summary }, completion: { ...DEFAULT_NOTIFICATIONS.completion, ...n.completion },
-    quiet: { ...DEFAULT_NOTIFICATIONS.quiet, ...n.quiet }
-  };
-}
 export const anyEnabled = n => !!n && ['idle', 'pace', 'summary', 'completion'].some(k => n[k]?.enabled);
 
 export async function checkAndNotify({ events = ['tick'], deliver, now = Date.now() }) {

@@ -1,8 +1,10 @@
+import { App as CapApp } from '@capacitor/app';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import * as repo from './repo.js';
 import * as db from './db.js';
 import { dayKey } from './time.js';
-import { runCheck, syncPeriodic, permission, anyEnabled } from './notifier.js';
+import { runCheck, syncPeriodic, getPermission, anyEnabled, scheduleNativeSoon, flushNativeSchedule, listenNativeNotifications } from './notifier.js';
+import { isNative } from './platform.js';
 import { SINGLE_ENTRY_WARN_ML, HOURLY_WARN_ML } from './science/constants.js';
 import { Sheet, ConfirmDialog, Toasts } from '../components/Overlays.jsx';
 
@@ -69,22 +71,57 @@ export function AppProvider({ children }) {
   // day rollover + periodic notification evaluation while the app is open
   useEffect(() => {
     if (!ready) return;
-    const step = async () => {
+    const step = async (fromResume = false) => {
       const k = dayKey(Date.now());
       if (k !== today) { setToday(k); if (profile) await repo.ensureToday(); bump(); }
-      if (profile && anyEnabled(settingsRef.current.notifications)) runCheck(['tick'], m => toast(m));
+      if (profile && anyEnabled(settingsRef.current.notifications)) {
+        if (isNative()) { if (fromResume) scheduleNativeSoon(0); }   // OS-scheduled reminders own tick rules
+        else runCheck(['tick'], m => toast(m));
+      }
     };
-    const id = setInterval(step, 60000);
-    const vis = () => { if (document.visibilityState === 'visible') step(); };
+    const id = setInterval(() => step(false), 60000);
+    const vis = () => {
+      if (document.visibilityState === 'visible') step(true);
+      else if (isNative()) flushNativeSchedule();
+    };
+    let nativeHandle = null, disposed = false;
+    if (isNative()) {
+      CapApp.addListener('appStateChange', ({ isActive }) => {
+        if (isActive) step(true); else flushNativeSchedule();
+      })
+        .then(h => { if (disposed) h?.remove?.(); else nativeHandle = h; }).catch(() => {});
+    }
     document.addEventListener('visibilitychange', vis);
-    step();
-    return () => { clearInterval(id); document.removeEventListener('visibilitychange', vis); };
+    step(true);
+    return () => { disposed = true; clearInterval(id); document.removeEventListener('visibilitychange', vis); nativeHandle?.remove?.(); };
   }, [ready, today, profile, bump, toast]);
 
   // (Re)register background checks on every start: a registration made before the app was installed is refused, so retry.
   useEffect(() => {
-    if (ready && permission() === 'granted' && anyEnabled(settings.notifications)) syncPeriodic(true);
+    if (!ready) return;
+    if (isNative()) {
+      if (anyEnabled(settings.notifications)) scheduleNativeSoon(0);
+      return;
+    }
+    let cancelled = false;
+    getPermission().then(p => { if (!cancelled && p === 'granted' && anyEnabled(settings.notifications)) syncPeriodic(true); });
+    return () => { cancelled = true; };
   }, [ready, settings.notifications]);
+
+  // Native: recompute scheduled local notifications whenever data/settings/profile change or the day rolls over.
+  useEffect(() => {
+    if (!isNative() || !ready || !profile) return;
+    scheduleNativeSoon();
+  }, [ready, profile, settings, version, today]);
+
+  // Native: show an in-app toast when a scheduled reminder is displayed while the app is open.
+  useEffect(() => {
+    if (!isNative()) return;
+    let handle = null, disposed = false;
+    listenNativeNotifications(n => toast(`${n.title}. ${n.body}`))
+      .then(h => { if (disposed) h?.remove?.(); else handle = h; });
+    return () => { disposed = true; handle?.remove?.(); };
+  }, [toast]);
 
   // service worker update prompt
   useEffect(() => {
@@ -136,7 +173,11 @@ export function AppProvider({ children }) {
     saveSettings: async (patch, opts) => {
       const next = await repo.saveSettings(patch, opts); setSettings(next); bump();
       if (patch.notifications) {
-        if (anyEnabled(next.notifications) && permission() === 'granted') syncPeriodic(true); else if (!anyEnabled(next.notifications)) syncPeriodic(false);
+        if (isNative()) { if (anyEnabled(next.notifications)) scheduleNativeSoon(0); }
+        else {
+          const p = await getPermission();
+          if (anyEnabled(next.notifications) && p === 'granted') syncPeriodic(true); else if (!anyEnabled(next.notifications)) syncPeriodic(false);
+        }
       }
       return next;
     },

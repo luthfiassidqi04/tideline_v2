@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { App as CapApp } from '@capacitor/app';
 import { useApp } from './lib/store.jsx';
+import { isNative } from './lib/platform.js';
 import Home from './screens/Home.jsx';
 import History from './screens/History.jsx';
 import Analytics from './screens/Analytics.jsx';
@@ -21,6 +23,20 @@ export default function App() {
     window.addEventListener('beforeinstallprompt', h);
     return () => window.removeEventListener('beforeinstallprompt', h);
   }, []);
+
+  // Android hardware/gesture back: close an open sheet, else return to Home, else minimize the app.
+  useEffect(() => {
+    if (!isNative()) return;
+    let handle = null, disposed = false;
+    CapApp.addListener('backButton', () => {
+      const ev = new CustomEvent('tideline-back', { detail: { handled: false } });
+      window.dispatchEvent(ev);
+      if (ev.detail.handled) return;
+      if (tab !== 'home') { setTab('home'); window.scrollTo({ top: 0 }); return; }
+      CapApp.minimizeApp?.().catch(() => CapApp.exitApp());
+    }).then(h => { if (disposed) h?.remove?.(); else handle = h; });
+    return () => { disposed = true; handle?.remove?.(); };
+  }, [tab]);
 
   // home-screen shortcut: ?add=250 logs that amount once
   useEffect(() => {

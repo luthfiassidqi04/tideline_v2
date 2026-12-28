@@ -1,8 +1,31 @@
 import { useEffect, useRef } from 'react';
 import { IClose } from './Icons.jsx';
 
+// Modals register here so the Android back button closes the topmost one first.
+const modalBackStack = [];
+function useModalBack(close) {
+  const closeRef = useRef(close);
+  closeRef.current = close;
+  useEffect(() => {
+    const entry = () => closeRef.current?.();
+    const onBack = e => {
+      if (modalBackStack[modalBackStack.length - 1] !== entry) return;
+      e.detail.handled = true;
+      entry();
+    };
+    modalBackStack.push(entry);
+    window.addEventListener('tideline-back', onBack);
+    return () => {
+      const i = modalBackStack.indexOf(entry);
+      if (i >= 0) modalBackStack.splice(i, 1);
+      window.removeEventListener('tideline-back', onBack);
+    };
+  }, []);
+}
+
 export function Sheet({ title, onClose, children }) {
   const ref = useRef(null);
+  useModalBack(onClose);
   useEffect(() => {
     const prev = document.activeElement;
     const onKey = e => { if (e.key === 'Escape') onClose(); };
@@ -28,6 +51,7 @@ export function Sheet({ title, onClose, children }) {
 
 export function ConfirmDialog({ title, body, confirmLabel = 'Confirm', cancelLabel = 'Cancel', danger, resolve }) {
   const ref = useRef(null);
+  useModalBack(() => resolve(false));
   useEffect(() => {
     ref.current?.focus();
     const onKey = e => { if (e.key === 'Escape') resolve(false); };

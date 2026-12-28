@@ -2,11 +2,13 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { AppProvider } from './lib/store.jsx';
+import { isNative } from './lib/platform.js';
 import './styles.css';
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><AppProvider><App /></AppProvider></React.StrictMode>);
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+// The native Android shell serves assets locally; the service worker is only for the web/PWA build.
+if (!isNative() && 'serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', async () => {
     try {
       const reg = await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
