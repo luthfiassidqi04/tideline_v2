@@ -1,0 +1,295 @@
+{
+  "nodes": [
+    {
+      "id": "android_app_src_main_res_drawable_land_hdpi_splash_image",
+      "label": "Android Splash Screen (Landscape HDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-hdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_land_mdpi_splash_image",
+      "label": "Android Splash Screen (Landscape MDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-mdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_land_xhdpi_splash_image",
+      "label": "Android Splash Screen (Landscape XHDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xhdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_land_xxhdpi_splash_image",
+      "label": "Android Splash Screen (Landscape XXHDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xxhdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_land_xxxhdpi_splash_image",
+      "label": "Android Splash Screen (Landscape XXXHDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xxxhdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_port_hdpi_splash_image",
+      "label": "Android Splash Screen (Portrait HDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-hdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_port_mdpi_splash_image",
+      "label": "Android Splash Screen (Portrait MDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-mdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_port_xhdpi_splash_image",
+      "label": "Android Splash Screen (Portrait XHDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xhdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_port_xxhdpi_splash_image",
+      "label": "Android Splash Screen (Portrait XXHDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xxhdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_port_xxxhdpi_splash_image",
+      "label": "Android Splash Screen (Portrait XXXHDPI) - Pale Gray-Green Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xxxhdpi\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_splash_image",
+      "label": "Android Splash Screen (Default Drawable) - Pale Gray-Green Landscape Canvas with Centered Dark Teal Droplet Tile",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "label": "Tideline Android Splash Screen Brand Visual",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_drawable_splash_droplet_wave_mark",
+      "label": "Tideline Water Droplet Wave Mark (Blue and Ice-Blue on Dark Teal Square)",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable\\splash.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "android_app_src_main_res_drawable_land_hdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-hdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_land_mdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-mdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_land_xhdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xhdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_land_xxhdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xxhdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_land_xxxhdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xxxhdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_port_hdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-hdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_port_mdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-mdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_port_xhdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xhdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_port_xxhdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xxhdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_port_xxxhdpi_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xxxhdpi\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_splash_image",
+      "target": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_splash_tideline_brand_visual",
+      "target": "android_app_src_main_res_drawable_splash_droplet_wave_mark",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_drawable_splash_image",
+      "target": "android_app_src_main_res_drawable_land_mdpi_splash_image",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable\\splash.png",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-hdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-mdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xhdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xxhdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-land-xxxhdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-hdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-mdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xhdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xxhdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable-port-xxxhdpi\\splash.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\drawable\\splash.png": 1
+  }
+}

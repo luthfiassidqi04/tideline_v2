@@ -1,0 +1,636 @@
+{
+  "nodes": [
+    {
+      "id": "android_app_src_main_res_mipmap_hdpi_ic_launcher_image",
+      "label": "Android Launcher Icon (hdpi, standard) - Two-tone blue water droplet with sinusoidal wave on dark teal square background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_hdpi_ic_launcher_foreground_image",
+      "label": "Android Launcher Icon (hdpi, adaptive foreground) - Two-tone blue water droplet with sinusoidal wave centered with wider dark teal safe-zone padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_hdpi_ic_launcher_round_image",
+      "label": "Android Launcher Icon (hdpi, round slot) - Square full-bleed two-tone blue water droplet with sinusoidal wave on dark teal background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_mdpi_ic_launcher_image",
+      "label": "Android Launcher Icon (mdpi, standard) - Low-density two-tone blue water droplet with sinusoidal wave on dark teal square background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_mdpi_ic_launcher_foreground_image",
+      "label": "Android Launcher Icon (mdpi, adaptive foreground) - Low-density two-tone blue water droplet with sinusoidal wave centered with wider dark teal safe-zone padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_mdpi_ic_launcher_round_image",
+      "label": "Android Launcher Icon (mdpi, round slot) - Low-density square full-bleed two-tone blue water droplet with sinusoidal wave on dark teal background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_image",
+      "label": "Android Launcher Icon (xhdpi, standard) - Two-tone blue water droplet with sinusoidal wave on dark teal square background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_foreground_image",
+      "label": "Android Launcher Icon (xhdpi, adaptive foreground) - Two-tone blue water droplet with sinusoidal wave centered with wider dark teal safe-zone padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_round_image",
+      "label": "Android Launcher Icon (xhdpi, round slot) - Square full-bleed two-tone blue water droplet with sinusoidal wave on dark teal background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_image",
+      "label": "Android Launcher Icon (xxhdpi, standard) - Two-tone blue water droplet with sinusoidal wave on dark teal square background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_foreground_image",
+      "label": "Android Launcher Icon (xxhdpi, adaptive foreground) - Two-tone blue water droplet with sinusoidal wave centered with wider dark teal safe-zone padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_round_image",
+      "label": "Android Launcher Icon (xxhdpi, round slot) - Square full-bleed two-tone blue water droplet with sinusoidal wave on dark teal background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_image",
+      "label": "Android Launcher Icon (xxxhdpi, standard) - High-density two-tone blue water droplet with sinusoidal wave on dark teal square background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_foreground_image",
+      "label": "Android Launcher Icon (xxxhdpi, adaptive foreground) - High-density two-tone blue water droplet with sinusoidal wave centered with wider dark teal safe-zone padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_round_image",
+      "label": "Android Launcher Icon (xxxhdpi, round slot) - High-density square full-bleed two-tone blue water droplet with sinusoidal wave on dark teal background, tight padding",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_launcher_icon_set_concept",
+      "label": "Android Launcher Icon Set (mdpi through xxxhdpi)",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_ic_launcher_standard_style_concept",
+      "label": "Standard Android Launcher Icon Style (ic_launcher)",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_ic_launcher_round_style_concept",
+      "label": "Round Android Launcher Icon Style (ic_launcher_round, unmasked square asset)",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_ic_launcher_foreground_style_concept",
+      "label": "Adaptive Foreground Android Launcher Icon Style (ic_launcher_foreground, padded safe zone)",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "label": "Two-Tone Blue Water Droplet with Wave Motif on Dark Teal Background",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "android_app_src_main_res_mipmap_hdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_ic_launcher_standard_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_hdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_ic_launcher_foreground_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_hdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_ic_launcher_round_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_mdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_ic_launcher_standard_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_mdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_ic_launcher_foreground_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_mdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_ic_launcher_round_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_ic_launcher_standard_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_ic_launcher_foreground_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_ic_launcher_round_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_ic_launcher_standard_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_ic_launcher_foreground_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_ic_launcher_round_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_ic_launcher_standard_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_ic_launcher_foreground_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_ic_launcher_round_style_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_hdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_hdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_hdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_mdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_mdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_mdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_foreground_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_round_image",
+      "target": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_ic_launcher_standard_style_concept",
+      "target": "android_app_src_main_res_launcher_icon_set_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_ic_launcher_round_style_concept",
+      "target": "android_app_src_main_res_launcher_icon_set_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_ic_launcher_foreground_style_concept",
+      "target": "android_app_src_main_res_launcher_icon_set_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_foreground.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_water_droplet_wave_motif_concept",
+      "target": "android_app_src_main_res_launcher_icon_set_concept",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_hdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_mipmap_hdpi_ic_launcher_round_image",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_mdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_mipmap_mdpi_ic_launcher_round_image",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_mipmap_xhdpi_ic_launcher_round_image",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_mipmap_xxhdpi_ic_launcher_round_image",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_image",
+      "target": "android_app_src_main_res_mipmap_xxxhdpi_ic_launcher_round_image",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_foreground.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_round.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_foreground.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_round.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_foreground.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_round.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_foreground.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_round.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_foreground.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png": 1
+  }
+}

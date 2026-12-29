@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateBackup, buildBackup } from '../src/lib/exportImport.js';
-import { evaluate, emptySent, DEFAULT_NOTIFICATIONS } from '../src/lib/notifyRules.js';
+import { evaluate, emptySent, fullSettings, isValidSchedule, summaryMinFromSleep, DEFAULT_NOTIFICATIONS } from '../src/lib/notifyRules.js';
 import { dayKey } from '../src/lib/time.js';
 
 const good = () => buildBackup({
@@ -36,10 +36,52 @@ test('implausible profile is rejected', () => {
 
 // ---- notification rules ----
 const at = (h, m = 0) => new Date(2026, 5, 10, h, m).getTime();
-const cfg = o => ({ ...DEFAULT_NOTIFICATIONS, idle: { enabled: true, afterMin: 180 }, pace: { enabled: true, behindPct: 25 }, summary: { enabled: true, time: '21:00' }, completion: { enabled: true }, ...o });
+const cfg = o => ({
+  ...DEFAULT_NOTIFICATIONS,
+  schedule: { wake: '07:00', sleep: '22:00' },
+  wakeUp: { enabled: false },
+  idle: { enabled: true, afterMin: 180, maxUnanswered: 3 },
+  pace: { enabled: true, behindPct: 25 },
+  summary: { enabled: true },
+  completion: { enabled: true },
+  ...o
+});
 const st = (o = {}) => ({ target: 2500, intakeMl: 0, lastIntakeTs: null, adjustments: { exerciseMl: 0, envMl: 0 }, ...o });
 
-test('idle reminder: fires once per interval, never at night, never twice in a row', () => {
+test('fullSettings migrates legacy quiet hours into schedule', () => {
+  const s = fullSettings({ quiet: { start: '23:30', end: '06:15' }, idle: { enabled: true, afterMin: 120 } });
+  assert.deepEqual(s.schedule, { wake: '06:15', sleep: '23:30' });
+  assert.equal(s.idle.afterMin, 120);
+  assert.equal(s.idle.maxUnanswered, 3);
+  assert.equal(s.wakeUp.enabled, false);
+});
+
+test('schedule validation and summary time derivation', () => {
+  assert.equal(isValidSchedule({ wake: '06:00', sleep: '22:00' }), true);
+  assert.equal(isValidSchedule({ wake: '07:00', sleep: '00:00' }), true);
+  assert.equal(isValidSchedule({ wake: '14:00', sleep: '03:00' }), false);
+  assert.equal(summaryMinFromSleep('22:00'), 21 * 60);
+  assert.equal(summaryMinFromSleep('00:00'), 23 * 60);
+  assert.equal(summaryMinFromSleep('23:30'), 22 * 60 + 30);
+});
+
+test('wake-up reminder fires at wake time, skips if already logged or late', () => {
+  const day = dayKey(at(7));
+  const settings = cfg({ wakeUp: { enabled: true }, idle: { enabled: false, afterMin: 180, maxUnanswered: 3 }, pace: { enabled: false, behindPct: 25 }, summary: { enabled: false } });
+  let r = evaluate({ now: at(7), settings, state: st(), sent: emptySent(day) });
+  assert.equal(r.notifications.filter(n => n.type === 'wakeUp').length, 1);
+  // Once per day
+  r = evaluate({ now: at(7, 10), settings, state: st(), sent: r.sent });
+  assert.equal(r.notifications.length, 0);
+  // Skipped if user already logged earlier before wake time
+  r = evaluate({ now: at(7), settings, state: st({ intakeMl: 200, lastIntakeTs: at(6, 30) }), sent: emptySent(day) });
+  assert.equal(r.notifications.length, 0);
+  // Skipped if past grace window (> 30 min late)
+  r = evaluate({ now: at(7, 45), settings, state: st(), sent: emptySent(day) });
+  assert.equal(r.notifications.length, 0);
+});
+
+test('idle reminder: fires once per interval, never at sleep, never twice in a row', () => {
   let sent = emptySent(dayKey(at(12)));
   let r = evaluate({ now: at(12), settings: cfg(), state: st({ lastIntakeTs: at(8) }), sent });
   assert.ok(r.notifications.some(n => n.type === 'idle'));
@@ -49,20 +91,49 @@ test('idle reminder: fires once per interval, never at night, never twice in a r
   r = evaluate({ now: at(23), settings: cfg(), state: st({ lastIntakeTs: at(8) }), sent: emptySent(dayKey(at(23))) });
   assert.equal(r.notifications.length, 0);
 });
+
 test('idle reminder resets when the user logs water', () => {
   const sent = emptySent(dayKey(at(12)));
   const r = evaluate({ now: at(12), settings: cfg(), state: st({ lastIntakeTs: at(11) }), sent });
   assert.ok(!r.notifications.some(n => n.type === 'idle'));
 });
+
+test('idle reminder has no 3/day cap when user keeps logging, and pauses after N unanswered nudges', () => {
+  const settings = cfg({
+    schedule: { wake: '06:00', sleep: '22:00' },
+    idle: { enabled: true, afterMin: 120, maxUnanswered: 2 },
+    pace: { enabled: false, behindPct: 25 },
+    summary: { enabled: false }
+  });
+  let sent = emptySent(dayKey(at(6)));
+  // Two unanswered reminders -> fires at 08:00 and 10:00, pauses at 12:00
+  let r = evaluate({ now: at(8), settings, state: st(), sent });
+  assert.equal(r.notifications.length, 1); sent = r.sent;
+  r = evaluate({ now: at(10), settings, state: st(), sent });
+  assert.equal(r.notifications.length, 1); sent = r.sent;
+  r = evaluate({ now: at(12), settings, state: st(), sent });
+  assert.equal(r.notifications.length, 0);
+
+  // User logs at 13:00 -> unanswered streak resets, fires again at 15:00 and 17:00
+  r = evaluate({ now: at(15), settings, state: st({ intakeMl: 250, lastIntakeTs: at(13) }), sent });
+  assert.equal(r.notifications.length, 1); sent = r.sent;
+  r = evaluate({ now: at(17), settings, state: st({ intakeMl: 250, lastIntakeTs: at(13) }), sent });
+  assert.equal(r.notifications.length, 1); sent = r.sent;
+  assert.equal(sent.idleCount, 4);   // more than the old cap of 3
+  r = evaluate({ now: at(19), settings, state: st({ intakeMl: 250, lastIntakeTs: at(13) }), sent });
+  assert.equal(r.notifications.length, 0);
+});
+
 test('pace reminder uses the current (dynamic) target and avoids pressure wording', () => {
   const sent = emptySent(dayKey(at(15)));
-  const r = evaluate({ now: at(15), settings: cfg({ idle: { enabled: false, afterMin: 180 } }), state: st({ intakeMl: 300, target: 3000, lastIntakeTs: at(14) }), sent });
+  const r = evaluate({ now: at(15), settings: cfg({ idle: { enabled: false, afterMin: 180, maxUnanswered: 3 } }), state: st({ intakeMl: 300, target: 3000, lastIntakeTs: at(14) }), sent });
   const n = r.notifications.find(x => x.type === 'pace');
   assert.ok(n); assert.match(n.body, /no need to catch up/i);
-  const ok = evaluate({ now: at(15), settings: cfg({ idle: { enabled: false, afterMin: 180 } }), state: st({ intakeMl: 1500, target: 3000, lastIntakeTs: at(14) }), sent });
+  const ok = evaluate({ now: at(15), settings: cfg({ idle: { enabled: false, afterMin: 180, maxUnanswered: 3 } }), state: st({ intakeMl: 1500, target: 3000, lastIntakeTs: at(14) }), sent });
   assert.ok(!ok.notifications.some(x => x.type === 'pace'));
 });
-test('daily summary is sent once, and not hours late', () => {
+
+test('daily summary fires 1 hour before bedtime, once, and not hours late', () => {
   const day = dayKey(at(21));
   const s = st({ intakeMl: 2000, adjustments: { exerciseMl: 300, envMl: 0 } });
   let r = evaluate({ now: at(21, 5), settings: cfg(), state: s, sent: emptySent(day) });
@@ -70,9 +141,11 @@ test('daily summary is sent once, and not hours late', () => {
   assert.ok(sum); assert.match(sum.body, /2[.,]000 mL/); assert.match(sum.body, /300 mL/);
   r = evaluate({ now: at(21, 30), settings: cfg(), state: s, sent: r.sent });
   assert.ok(!r.notifications.some(n => n.type === 'summary'));
+  // At 23:50 with bedtime 22:00, it's past bedtime and outside the 30 min on-time window
   r = evaluate({ now: at(23, 50), settings: cfg(), state: s, sent: emptySent(day) });
   assert.ok(!r.notifications.some(n => n.type === 'summary'));
 });
+
 test('completion fires once; fires again only if the target was raised by 250 mL+ and then reached', () => {
   const day = dayKey(at(18));
   let r = evaluate({ now: at(18), settings: cfg(), state: st({ intakeMl: 2500 }), sent: emptySent(day), events: ['intake'] });
@@ -84,8 +157,9 @@ test('completion fires once; fires again only if the target was raised by 250 mL
   r = evaluate({ now: at(20), settings: cfg(), state: st({ intakeMl: 4000, target: 3600 }), sent: r.sent, events: ['intake'] });
   assert.equal(r.notifications.length, 0);   // max two per day
 });
+
 test('disabled types never fire', () => {
-  const off = cfg({ idle: { enabled: false, afterMin: 60 }, pace: { enabled: false, behindPct: 25 }, summary: { enabled: false, time: '21:00' }, completion: { enabled: false } });
+  const off = cfg({ wakeUp: { enabled: false }, idle: { enabled: false, afterMin: 60, maxUnanswered: 3 }, pace: { enabled: false, behindPct: 25 }, summary: { enabled: false }, completion: { enabled: false } });
   const r = evaluate({ now: at(21, 5), settings: off, state: st({ intakeMl: 2500 }), sent: emptySent(dayKey(at(21))), events: ['tick', 'intake'] });
   assert.equal(r.notifications.length, 0);
 });

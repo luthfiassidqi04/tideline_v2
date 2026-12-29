@@ -1,0 +1,610 @@
+{
+  "nodes": [
+    {
+      "id": "readme_tideline",
+      "label": "Tideline — Dynamic Water Intake Tracker",
+      "file_type": "document",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L1-L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Installable, offline-first Android-first PWA logging estimated water in drinks or food (mL only, no categories) with a daily target that adapts to exercise and heat and always explains why. All data stays on device in IndexedDB with no accounts, servers, ads, analytics, or paid services. Personal tracking/education tool, not a medical device."
+    },
+    {
+      "id": "readme_pwa_stack",
+      "label": "React/Vite/Workbox PWA Stack",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L5-L15",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Built entirely from free/open-source web technologies: React 18, Vite, Chart.js, hand-rolled IndexedDB wrapper, Workbox service worker (runs in production build), and Web App Manifest with Android Add 250 mL long-press shortcut."
+    },
+    {
+      "id": "readme_github_pages_deploy",
+      "label": "GitHub Pages Deployment",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L17-L22",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Automated test, build, and publish via .github/workflows/deploy.yml using relative asset paths so the static dist/ bundle works on GitHub Pages subpaths or any HTTPS static host without config."
+    },
+    {
+      "id": "readme_capacitor_android_app",
+      "label": "Capacitor 6 Android App",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L27-L36",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Wraps the same React build, IndexedDB data, and science/rules code into a native Android app so reminders use OS-scheduled local notifications and work when closed/offline without servers. Skips the service worker and PWA update prompt inside the native shell while leaving the web build unchanged."
+    },
+    {
+      "id": "readme_android_local_notifications",
+      "label": "Android Local Notification Scheduling",
+      "file_type": "rationale",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L31-L35",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "src/lib/notifySchedule.js simulates pure rules in src/lib/notifyRules.js minute by minute over the rest of today (assuming no new intake while closed) and schedules exact OS local notifications for remaining idle, pace, and summary reminders plus next day's summary using baseline target. Any state change cancels and reschedules from real data; target-reached fires immediately. Handles Android 12+ exact alarms permission and OEM battery-optimization delays."
+    },
+    {
+      "id": "readme_android_build_signing",
+      "label": "Android APK Build & Signing",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L38-L70",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Supports local builds (Node 18+, JDK 17, Android SDK, android:sync, Gradle assembleDebug/release) and free GitHub Actions release builds triggered by version tags using ANDROID_KEYSTORE_BASE64 and password/alias secrets so no Play Store account is needed. Signing key must be backed up so future APKs update in place without losing data."
+    },
+    {
+      "id": "readme_efsa_baseline",
+      "label": "EFSA Baseline Total Water Reference",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L111-L119",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Implemented in lib/science/baseline.js using total-water reference (drinks + food matching logged intake): EFSA adequate intake 2,000 mL (women) / 2,500 mL (men), averaged if unspecified; scaled by (weight/ref)^0.75 capped at ±15% (assumption); +150/+300 mL for active/very active days; extra for exercise habits above ~250 mL/day baseline allowance. Population adequate intake, not individual requirement; editable/replaceable; under-18s must set their own."
+    },
+    {
+      "id": "readme_sweat_loss_model",
+      "label": "Exercise Sweat Loss Model",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L120-L124",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Implemented in lib/science/sweat.js with best-source-wins priority: (1) measured mass loss ((pre-post)*1000 + fluid drunk - urine), (2) user estimate, (3) population heat balance model (metabolic heat via MET*mass*(1-efficiency) minus dry heat exchange via Du Bois surface area minus respiratory loss, divided by 2,426 kJ/L, capped at 2 L/h). Humidity sets max evaporative capacity and flags lower bounds instead of inflating sweat; swimming uses low fixed rates because water cools the body."
+    },
+    {
+      "id": "readme_dynamic_target_engine",
+      "label": "Dynamic Target Engine",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L125-L127",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Implemented in lib/science/target.js to avoid double counting: subtracts exercise allowance already in baseline, counts temperature effect only above 22 °C reference, excludes outdoor-exposure time overlapping logged outdoor activity, ignores effects under 50 mL/h, applies 75% replacement factor (voluntary drinking replaces losses across the day), and caps combined adjustments at 2,000 mL. Sleep and naps never change the target."
+    },
+    {
+      "id": "readme_snapshot_history_stability",
+      "label": "Snapshot-Based History Stability",
+      "file_type": "rationale",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L128-L129",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Every day stores a snapshot of profile/settings used (snapshots.inputs) so profile changes affect only today onward, completion % always uses that day's final target, and editing an old entry recalculates only that day with its stored inputs."
+    },
+    {
+      "id": "readme_web_notification_strategy",
+      "label": "Web Notification Best-Effort Strategy",
+      "file_type": "rationale",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L130-L140",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Web apps lack exact background alarms and Notification Triggers API is unavailable in stable Chrome, so Tideline honestly treats idle/pace/summary reminders as best-effort while target-reached fires immediately. Evaluates pure rules (lib/notifyRules.js) via notifyRunner.js, notifier.js, and src/sw.js every minute while open, on foreground/open, and on Periodic Background Sync. Uses IndexedDB compare-and-set bookkeeping to prevent duplicates, limits 3 idle / 2 pace / 1 summary / 1-2 completion per day, respects quiet hours, and avoids catch-up pressure."
+    },
+    {
+      "id": "readme_backup_export_import",
+      "label": "JSON Backup Export & Import",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L72-L75",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Implemented in lib/exportImport.js with structure/range validation that rejects damaged files without touching existing data, offering merge (existing wins) or confirmed replace. Required to move data between PWA and native Android app because they have different storage origins; native app writes JSON to cache and opens Android's share sheet."
+    },
+    {
+      "id": "readme_science_constants",
+      "label": "Science Constants & References",
+      "file_type": "document",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L105-L106",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "lib/science/constants.js tags every assumption and cites EFSA/IOM/ACSM/NATA/Periodic Sync documentation. README flags that references should be verified against originals and assumptions reviewed with a qualified professional before publishing."
+    },
+    {
+      "id": "readme_app_screens",
+      "label": "App Screens & Navigation",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L94-L107",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Bottom navigation bar covering Home (screens/Home.jsx, quick-add + Undo, Other sheet, light/dark/system themes), History (screens/History.jsx, filtering/edit/delete/target changes), Analytics (screens/Analytics.jsx, Hourly-to-Yearly views, calendar heatmaps, data table), Activity, and Settings, plus ProfileForm.jsx (no medical data collected)."
+    },
+    {
+      "id": "readme_helper_scripts",
+      "label": "Helper Scripts (Icons & Demo Backup)",
+      "file_type": "code",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L159-L161",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_data_layer",
+      "label": "IndexedDB Data Layer",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L3-L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Hand-rolled IndexedDB wrapper (src/lib/db.js) and repository layer (lib/repo.js) storing all intake, activity, snapshot, and notification bookkeeping data locally on device."
+    },
+    {
+      "id": "index_entry_html",
+      "label": "HTML Entry Shell (index.html)",
+      "file_type": "document",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L1-L18",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_main_entry",
+      "label": "App Module Entry (/src/main.jsx)",
+      "file_type": "code",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L14-L16",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_pwa_metadata",
+      "label": "PWA Head Metadata & Icons",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L4-L11",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Declares viewport-fit=cover, light (#eef3f2) and dark (#0a1a1d) theme-color media queries, description, SVG favicon (./icons/favicon.svg), and Apple touch icon (./icons/apple-touch-icon.png) for installable mobile shell theming."
+    }
+  ],
+  "edges": [
+    {
+      "source": "readme_tideline",
+      "target": "readme_pwa_stack",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tideline",
+      "target": "readme_data_layer",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tideline",
+      "target": "readme_app_screens",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L94-L107",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tideline",
+      "target": "readme_github_pages_deploy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L17-L22",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tideline",
+      "target": "readme_capacitor_android_app",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L27-L36",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tideline",
+      "target": "readme_backup_export_import",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L141-L143",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tideline",
+      "target": "readme_dynamic_target_engine",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L109-L129",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_tideline",
+      "target": "readme_helper_scripts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L159-L161",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_capacitor_android_app",
+      "target": "readme_android_local_notifications",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L29-L36",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_capacitor_android_app",
+      "target": "readme_android_build_signing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L38-L70",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_capacitor_android_app",
+      "target": "readme_pwa_stack",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_capacitor_android_app",
+      "target": "readme_backup_export_import",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L72-L74",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_android_local_notifications",
+      "target": "readme_web_notification_strategy",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_android_local_notifications",
+      "target": "readme_efsa_baseline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_dynamic_target_engine",
+      "target": "readme_efsa_baseline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L125-L126",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_dynamic_target_engine",
+      "target": "readme_sweat_loss_model",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L125-L126",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_dynamic_target_engine",
+      "target": "readme_science_constants",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L105",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_efsa_baseline",
+      "target": "readme_science_constants",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L149",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_sweat_loss_model",
+      "target": "readme_science_constants",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L149",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_snapshot_history_stability",
+      "target": "readme_dynamic_target_engine",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L128",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_snapshot_history_stability",
+      "target": "readme_data_layer",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L128",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_web_notification_strategy",
+      "target": "readme_data_layer",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L139",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_pwa_stack",
+      "target": "readme_web_notification_strategy",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L132-L135",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_backup_export_import",
+      "target": "readme_data_layer",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L143",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_app_screens",
+      "target": "readme_dynamic_target_engine",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L99-L103",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_app_screens",
+      "target": "readme_web_notification_strategy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_helper_scripts",
+      "target": "readme_backup_export_import",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md",
+      "source_location": "L161",
+      "weight": 1.0
+    },
+    {
+      "source": "index_entry_html",
+      "target": "index_main_entry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "index_entry_html",
+      "target": "index_pwa_metadata",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L4-L11",
+      "weight": 1.0
+    },
+    {
+      "source": "index_entry_html",
+      "target": "readme_tideline",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L8-L11",
+      "weight": 1.0
+    },
+    {
+      "source": "index_pwa_metadata",
+      "target": "readme_app_screens",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L6-L7",
+      "weight": 1.0
+    },
+    {
+      "source": "index_pwa_metadata",
+      "target": "readme_helper_scripts",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L9-L10",
+      "weight": 1.0
+    },
+    {
+      "source": "index_main_entry",
+      "target": "readme_pwa_stack",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\index.html",
+      "source_location": "L16",
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "science_target_pipeline",
+      "label": "Science Target Calculation Pipeline",
+      "nodes": [
+        "readme_efsa_baseline",
+        "readme_sweat_loss_model",
+        "readme_dynamic_target_engine",
+        "readme_science_constants"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md"
+    },
+    {
+      "id": "dual_platform_distribution",
+      "label": "Dual-Platform Distribution (PWA + Capacitor Android)",
+      "nodes": [
+        "readme_pwa_stack",
+        "readme_github_pages_deploy",
+        "readme_capacitor_android_app",
+        "readme_android_build_signing"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md"
+    },
+    {
+      "id": "notification_architecture",
+      "label": "Cross-Platform Notification Architecture",
+      "nodes": [
+        "readme_web_notification_strategy",
+        "readme_android_local_notifications",
+        "readme_data_layer"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\README.md"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Luthfi\\Projects\\tideline\\README.md": 161,
+    "C:\\Luthfi\\Projects\\tideline\\index.html": 18
+  }
+}

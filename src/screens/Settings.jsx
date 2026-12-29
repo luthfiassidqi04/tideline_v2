@@ -8,6 +8,7 @@ import { ABS_TARGET_MIN_ML, ABS_TARGET_MAX_ML, DEFAULT_CALC_PREFS } from '../lib
 import { exportAll, markExported, importBackup, wipeEverything } from '../lib/repo.js';
 import { validateBackup } from '../lib/exportImport.js';
 import { notificationsSupported, getPermission, requestPermission, sendTest, periodicStatus, syncPeriodic, exactAlarmStatus, requestExactAlarm, nextPlannedAt, scheduleNativeSoon } from '../lib/notifier.js';
+import { isValidSchedule, summaryMinFromSleep, minToHHMM } from '../lib/notifyRules.js';
 import { isNative } from '../lib/platform.js';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
@@ -179,7 +180,9 @@ function Notifications({ settings, saveSettings, toast }) {
     if (s === 'granted') { scheduleNativeSoon(0); toast('Exact alarms allowed'); }
     else toast('Exact alarms are still off. Allow them for Tideline in Android settings for on-time reminders.');
   }
-  const quiet = n.quiet;
+  const schedule = n.schedule;
+  const scheduleValid = isValidSchedule(schedule);
+  const summaryAt = minToHHMM(summaryMinFromSleep(schedule.sleep));
   return (
     <section className="card stack">
       <div className="card-head" style={{ marginBottom: 0 }}><h2>Reminders</h2><span className="badge">{!supported ? 'Not supported here' : perm === 'granted' ? 'Allowed' : perm === 'denied' ? 'Blocked' : 'Off'}</span></div>
@@ -201,25 +204,42 @@ function Notifications({ settings, saveSettings, toast }) {
         </div></div>
       )}
 
-      <div className="setting"><span><b>Nothing logged for a while</b><br /><span className="small muted">A nudge after a quiet stretch, at most 3 a day</span></span>
+      <div className="stack-s">
+        <div className="grid2">
+          <div className="field"><label htmlFor="wt">Wake-up time</label><input id="wt" className="input" type="time" value={schedule.wake} onChange={e => e.target.value && saveSettings({ notifications: { ...n, schedule: { ...schedule, wake: e.target.value } } })} /></div>
+          <div className="field"><label htmlFor="sl">Sleep time</label><input id="sl" className="input" type="time" value={schedule.sleep} onChange={e => e.target.value && saveSettings({ notifications: { ...n, schedule: { ...schedule, sleep: e.target.value } } })} /></div>
+        </div>
+        {scheduleValid
+          ? <span className="hint">Reminders run from wake-up until sleep time.</span>
+          : <div className="callout warn"><IWarn /><div>Sleep time must be after wake-up time (00:00 counts as midnight). Overnight schedules aren't supported yet.</div></div>}
+      </div>
+
+      <div className="setting"><span><b>Wake-up reminder</b><br /><span className="small muted">A gentle nudge at {schedule.wake} to start drinking water (skipped if you already logged earlier)</span></span>
+        <input className="switch" type="checkbox" role="switch" aria-label="Wake-up reminder" checked={n.wakeUp.enabled} onChange={e => setType('wakeUp', { enabled: e.target.checked })} /></div>
+
+      <div className="setting"><span><b>Nothing logged for a while</b><br /><span className="small muted">Repeats after a quiet stretch until sleep time or your target is reached</span></span>
         <input className="switch" type="checkbox" role="switch" aria-label="Nothing logged reminder" checked={n.idle.enabled} onChange={e => setType('idle', { enabled: e.target.checked })} /></div>
-      {n.idle.enabled && <div className="field"><label htmlFor="ia">After</label><select id="ia" className="input" value={n.idle.afterMin} onChange={e => setType('idle', { afterMin: Number(e.target.value) })}>{[60, 90, 120, 180, 240, 300].map(m => <option key={m} value={m}>{m >= 60 ? `${m / 60} hour${m === 60 ? '' : 's'}` : m}{m % 60 ? ` (${m} min)` : ''}</option>)}</select></div>}
+      {n.idle.enabled && (
+        <div className="grid2">
+          <div className="field"><label htmlFor="ia">After</label><select id="ia" className="input" value={n.idle.afterMin} onChange={e => setType('idle', { afterMin: Number(e.target.value) })}>{[60, 90, 120, 180, 240, 300].map(m => <option key={m} value={m}>{m >= 60 ? `${m / 60} hour${m === 60 ? '' : 's'}` : m}{m % 60 ? ` (${m} min)` : ''}</option>)}</select></div>
+          <div className="field"><label htmlFor="iu">Pause after unanswered</label><select id="iu" className="input" value={n.idle.maxUnanswered ?? 3} onChange={e => setType('idle', { maxUnanswered: Number(e.target.value) })}>
+            {[2, 3, 4, 5].map(c => <option key={c} value={c}>{c} in a row</option>)}
+            <option value={0}>Don't pause</option>
+          </select></div>
+        </div>
+      )}
+      {n.idle.enabled && (n.idle.maxUnanswered ?? 3) > 0 && <span className="hint">Pauses after {n.idle.maxUnanswered ?? 3} reminders in a row without a drink logged, and resets as soon as you log.</span>}
 
       <div className="setting"><span><b>Behind today's pace</b><br /><span className="small muted">Gentle, at most 2 a day, never a catch-up amount</span></span>
         <input className="switch" type="checkbox" role="switch" aria-label="Pace reminder" checked={n.pace.enabled} onChange={e => setType('pace', { enabled: e.target.checked })} /></div>
       {n.pace.enabled && <div className="field"><label htmlFor="pb">Remind me when I'm behind by</label><select id="pb" className="input" value={n.pace.behindPct} onChange={e => setType('pace', { behindPct: Number(e.target.value) })}>{[15, 25, 35, 45].map(p => <option key={p} value={p}>{p} percentage points or more</option>)}</select></div>}
 
-      <div className="setting"><span><b>Daily summary</b><br /><span className="small muted">Total, final target, completion and adjustments</span></span>
+      <div className="setting"><span><b>Daily summary</b><br /><span className="small muted">Sent 1 hour before bedtime ({summaryAt}) — total, final target and adjustments</span></span>
         <input className="switch" type="checkbox" role="switch" aria-label="Daily summary" checked={n.summary.enabled} onChange={e => setType('summary', { enabled: e.target.checked })} /></div>
-      {n.summary.enabled && <div className="field"><label htmlFor="st">Send at</label><input id="st" className="input" type="time" value={n.summary.time} onChange={e => e.target.value && setType('summary', { time: e.target.value })} /></div>}
 
       <div className="setting"><span><b>Target reached</b><br /><span className="small muted">Once when you reach it; again only if the target rises 250 mL+ and you reach that too</span></span>
         <input className="switch" type="checkbox" role="switch" aria-label="Target reached" checked={n.completion.enabled} onChange={e => setType('completion', { enabled: e.target.checked })} /></div>
 
-      <div className="grid2">
-        <div className="field"><label htmlFor="qs">Quiet from</label><input id="qs" className="input" type="time" value={quiet.start} onChange={e => e.target.value && saveSettings({ notifications: { ...n, quiet: { ...quiet, start: e.target.value } } })} /></div>
-        <div className="field"><label htmlFor="qe">Quiet until</label><input id="qe" className="input" type="time" value={quiet.end} onChange={e => e.target.value && saveSettings({ notifications: { ...n, quiet: { ...quiet, end: e.target.value } } })} /></div>
-      </div>
       {perm === 'granted' && <button className="btn ghost small" onClick={() => sendTest().then(ok => toast(ok ? 'Test sent. Check your notifications.' : 'Couldn\'t show a notification. Check that notifications are allowed for Tideline.'))}>Send a test notification</button>}
     </section>
   );

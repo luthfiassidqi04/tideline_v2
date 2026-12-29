@@ -6,7 +6,7 @@ import { dayKey } from './time.js';
 
 export const PERIODIC_TAG = 'tideline-check';
 
-export const anyEnabled = n => !!n && ['idle', 'pace', 'summary', 'completion'].some(k => n[k]?.enabled);
+export const anyEnabled = n => !!n && ['wakeUp', 'idle', 'pace', 'summary', 'completion'].some(k => n[k]?.enabled);
 
 export async function checkAndNotify({ events = ['tick'], deliver, now = Date.now() }) {
   const settings = (await getMeta('settings'))?.value;

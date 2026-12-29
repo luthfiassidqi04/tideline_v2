@@ -1,7 +1,7 @@
 import * as db from './db.js';
 import { computeDayTarget } from './science/target.js';
 import { DEFAULT_CALC_PREFS } from './science/constants.js';
-import { DEFAULT_NOTIFICATIONS } from './notifyRules.js';
+import { DEFAULT_NOTIFICATIONS, fullSettings } from './notifyRules.js';
 import { dayKey, dayStart, addDays, dayRange } from './time.js';
 import { buildBackup } from './exportImport.js';
 
@@ -16,13 +16,7 @@ function mergeSettings(s = {}) {
   return {
     ...DEFAULT_SETTINGS, ...s,
     calc: { ...DEFAULT_CALC_PREFS, ...(s.calc || {}) },
-    notifications: {
-      idle: { ...DEFAULT_NOTIFICATIONS.idle, ...(s.notifications?.idle || {}) },
-      pace: { ...DEFAULT_NOTIFICATIONS.pace, ...(s.notifications?.pace || {}) },
-      summary: { ...DEFAULT_NOTIFICATIONS.summary, ...(s.notifications?.summary || {}) },
-      completion: { ...DEFAULT_NOTIFICATIONS.completion, ...(s.notifications?.completion || {}) },
-      quiet: { ...DEFAULT_NOTIFICATIONS.quiet, ...(s.notifications?.quiet || {}) }
-    },
+    notifications: fullSettings(s.notifications),
     quickAmounts: Array.isArray(s.quickAmounts) && s.quickAmounts.length ? s.quickAmounts : DEFAULT_SETTINGS.quickAmounts
   };
 }

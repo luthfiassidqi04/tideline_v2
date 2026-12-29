@@ -176,7 +176,7 @@ export async function rescheduleNative(now = Date.now()) {
       }))
     });
   }
-  await setMeta('notifPlan', plan.map(({ at, type }) => ({ at, type })));
+  await setMeta('notifPlan', plan.map(({ at, type, anchorTs }) => (anchorTs != null ? { at, type, anchorTs } : { at, type })));
   return plan;
 }
 

@@ -1,0 +1,388 @@
+{
+  "nodes": [
+    {
+      "id": "public_icons_apple_touch_icon_icon",
+      "label": "Apple Touch Icon (apple-touch-icon.png) - Sharp-tipped blue water droplet with gentle pale-blue S-curve wave on dark teal background for iOS home screen",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\apple-touch-icon.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_badge_96_icon",
+      "label": "Notification Badge Icon (badge-96.png) - 96x96 monochrome white water droplet silhouette without inner wave for status-bar push notification badges",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\badge-96.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_favicon_svg",
+      "label": "Favicon SVG (favicon.svg) - 64x64 rounded-square vector icon (#10282b rx=14) with plump blue droplet (#338ced) and double-crest icy-blue wave (#cce3fd)",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\favicon.svg",
+      "source_location": "line 1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_icon_192_icon",
+      "label": "PWA Icon 192 (icon-192.png) - 192x192 square icon featuring sharp-tipped blue droplet with single smooth pale-blue wave on dark teal background",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-192.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_icon_512_icon",
+      "label": "PWA Icon 512 (icon-512.png) - 512x512 high-resolution square icon featuring large centered sharp-tipped blue droplet with single pale-blue S-curve wave on dark teal background",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-512.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_icon_maskable_512_icon",
+      "label": "PWA Maskable Icon 512 (icon-maskable-512.png) - 512x512 adaptive icon with scaled-down two-tone blue wave droplet centered inside safe-zone padding on dark teal background",
+      "file_type": "image",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-maskable-512.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_droplet_wave_motif",
+      "label": "Tideline Water Droplet & Wave Brand Motif",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-512.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_brand_color_palette",
+      "label": "Tideline Icon Color Palette (#10282b dark teal, #338ced blue droplet, #cce3fd icy-blue wave)",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\favicon.svg",
+      "source_location": "line 1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_pwa_icon_roles",
+      "label": "Cross-Platform PWA & iOS App Icon Set",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-512.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_maskable_safe_zone",
+      "label": "Adaptive Maskable Icon Safe-Zone Padding",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-maskable-512.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_icons_monochrome_badge_role",
+      "label": "Monochrome Push Notification Badge Silhouette",
+      "file_type": "concept",
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\badge-96.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_icons_icon_192_icon",
+      "target": "public_icons_icon_512_icon",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-192.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_apple_touch_icon_icon",
+      "target": "public_icons_icon_512_icon",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\apple-touch-icon.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_apple_touch_icon_icon",
+      "target": "public_icons_icon_192_icon",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\apple-touch-icon.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_icon_maskable_512_icon",
+      "target": "public_icons_icon_512_icon",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-maskable-512.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_favicon_svg",
+      "target": "public_icons_icon_512_icon",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\favicon.svg",
+      "source_location": "line 1",
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_badge_96_icon",
+      "target": "public_icons_droplet_wave_motif",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\badge-96.png",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "public_icons_apple_touch_icon_icon",
+      "target": "public_icons_droplet_wave_motif",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\apple-touch-icon.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_favicon_svg",
+      "target": "public_icons_droplet_wave_motif",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\favicon.svg",
+      "source_location": "line 1",
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_icon_192_icon",
+      "target": "public_icons_droplet_wave_motif",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-192.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_icon_512_icon",
+      "target": "public_icons_droplet_wave_motif",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-512.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_icon_maskable_512_icon",
+      "target": "public_icons_droplet_wave_motif",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-maskable-512.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_favicon_svg",
+      "target": "public_icons_brand_color_palette",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\favicon.svg",
+      "source_location": "line 1",
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_apple_touch_icon_icon",
+      "target": "public_icons_brand_color_palette",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\apple-touch-icon.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_icon_192_icon",
+      "target": "public_icons_brand_color_palette",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-192.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_icon_512_icon",
+      "target": "public_icons_brand_color_palette",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-512.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_icon_maskable_512_icon",
+      "target": "public_icons_brand_color_palette",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-maskable-512.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_icon_maskable_512_icon",
+      "target": "public_icons_maskable_safe_zone",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-maskable-512.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_badge_96_icon",
+      "target": "public_icons_monochrome_badge_role",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\badge-96.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_icons_apple_touch_icon_icon",
+      "target": "public_icons_pwa_icon_roles",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\apple-touch-icon.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_icon_192_icon",
+      "target": "public_icons_pwa_icon_roles",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-192.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_icon_512_icon",
+      "target": "public_icons_pwa_icon_roles",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-512.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_icon_maskable_512_icon",
+      "target": "public_icons_pwa_icon_roles",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-maskable-512.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_icons_favicon_svg",
+      "target": "public_icons_pwa_icon_roles",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\favicon.svg",
+      "source_location": "line 1",
+      "weight": 0.8
+    },
+    {
+      "source": "public_icons_badge_96_icon",
+      "target": "public_icons_pwa_icon_roles",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\badge-96.png",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "public_icons_droplet_wave_motif",
+      "target": "public_icons_brand_color_palette",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-512.png",
+      "source_location": null,
+      "weight": 0.9
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Luthfi\\Projects\\tideline\\public\\icons\\apple-touch-icon.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\public\\icons\\badge-96.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\public\\icons\\favicon.svg": 1,
+    "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-192.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-512.png": 1,
+    "C:\\Luthfi\\Projects\\tideline\\public\\icons\\icon-maskable-512.png": 1
+  }
+}
